@@ -1,0 +1,74 @@
+@import url('https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400&family=Source+Sans+3:ital,wght@0,300;0,400;0,500;1,300;1,400&display=swap');
+
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+/* Paper texture overlay — subtle noise for tactile feel */
+@layer base {
+  html {
+    @apply antialiased;
+  }
+  body {
+    @apply bg-paper text-ink-soft font-sans min-h-screen;
+    background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 256 256' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noise'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noise)' opacity='0.03'/%3E%3C/svg%3E");
+  }
+}
+
+/* Burn animation */
+@layer utilities {
+  .burn-text {
+    animation: burn-text 2.2s forwards;
+  }
+
+  .burn-overlay {
+    animation: burn-overlay 2.2s forwards;
+  }
+
+  .fade-in {
+    animation: fade-in 0.8s ease forwards;
+  }
+}
+
+@keyframes burn-text {
+  0%   { color: #5C5346; filter: none; }
+  20%  { color: #c0622f; filter: blur(0px); }
+  50%  { color: #e05a1a; filter: blur(0.5px) brightness(1.3); }
+  80%  { color: #c44b00; filter: blur(1.5px) brightness(1.1); opacity: 0.5; }
+  100% { color: transparent; filter: blur(3px); opacity: 0; }
+}
+
+@keyframes burn-overlay {
+  0%   { background: transparent; }
+  30%  { background: radial-gradient(ellipse at 50% 80%, rgba(255, 120, 20, 0.08) 0%, transparent 70%); }
+  60%  { background: radial-gradient(ellipse at 50% 60%, rgba(255, 80, 10, 0.12) 0%, transparent 70%); }
+  100% { background: transparent; }
+}
+
+@keyframes fade-in {
+  from { opacity: 0; transform: translateY(4px); }
+  to   { opacity: 1; transform: translateY(0); }
+}
+
+/* Reusable paper card surface */
+@layer components {
+  .paper-surface {
+    @apply bg-paper-warm rounded-paper-lg shadow-paper;
+    box-shadow:
+      0 2px 8px rgba(92, 83, 70, 0.06),
+      0 8px 24px rgba(92, 83, 70, 0.08);
+  }
+  .paper-surface::before {
+    content: '';
+    @apply absolute inset-0 rounded-paper-lg pointer-events-none;
+    background: linear-gradient(
+      180deg,
+      rgba(255, 255, 255, 0.4) 0%,
+      transparent 50%,
+      rgba(232, 223, 197, 0.15) 100%
+    );
+  }
+  .paper-surface.no-overlay::before {
+    display: none;
+  }
+}

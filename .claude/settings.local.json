@@ -1,0 +1,10 @@
+{
+  "permissions": {
+    "allow": [
+      "Bash(brew install:*)",
+      "Bash(pdftotext \"/Users/xiaobowen/Desktop/The Buffer/The_Buffer_plan.pdf\" - 2>/dev/null || echo \"not available yet\")",
+      "Bash(cd \"/Users/xiaobowen/Desktop/The Buffer\" && npm install react-router-dom)",
+      "Bash(cd \"/Users/xiaobowen/Desktop/The Buffer\" && npm run build 2>&1)"
+    ]
+  }
+}
